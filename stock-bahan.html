@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Stok Bahan</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f4f9;
+}
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #343a40;
+    color: white;
+    padding: 20px;
+}
+
+/* Profile */
+.profile {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile img {
+    width: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 3px solid #495057;
+}
+
+.profile h3 { font-size: 18px; }
+.profile p { font-size: 13px; color: #bbb; }
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover { 
+    background: #495057; 
+    padding-left: 14px;
+}
+
+/* Content */
+.content { 
+    flex: 1; 
+    padding: 30px; 
+}
+
+/* Card Table */
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.08);
+    max-width: 900px;
+    margin: auto;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.table-header h2 {
+    color: #333;
+}
+
+/* Input */
+input {
+    padding: 8px 10px;
+    margin-right: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Button */
+button {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+button:hover { opacity: 0.9; }
+
+.btn-create { background: #28a745; color: white; }
+.btn-update { background: #007bff; color: white; }
+.btn-delete { background: #dc3545; color: white; }
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #f1f3f5;
+    color: #333;
+    font-weight: 600;
+}
+
+th, td {
+    padding: 11px;
+    border-bottom: 1px solid #e9ecef;
+    text-align: center;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+/* Responsive */
+@media(max-width: 700px){
+    .sidebar { display: none; }
+    .content { padding: 15px; }
+    input { margin-bottom: 6px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <!-- Profile Login -->
+        <div class="profile">
+            <img src="https://i.imgur.com/6VBx3io.png">
+            <h3>Saiful Konvensi</h3>
+            <p>Admin</p>
+        </div>
+
+        <!-- Menu -->
+        <a href="index.html">Dashboard</a>
+        <a href="#">Data Stok</a>
+        <a href="absensi-4.html">Absensi</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+<div class="content">
+
+<div class="table-container">
+
+<div class="table-header">
+    <h2>Data Stok Bahan</h2>
+</div>
+
+<!-- Form Input -->
+<input type="text" id="nama" placeholder="Nama Barang">
+<input type="text" id="detail" placeholder="Detail">
+<input type="text" id="jumlah" placeholder="Jumlah">
+<button class="btn-create" onclick="tambah()">Tambah</button>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nama</th>
+<th>Detail</th>
+<th>Jumlah</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="tabel"></tbody>
+</table>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("stok")) || [];
+let editIndex = -1;
+
+function simpan() {
+    localStorage.setItem("stok", JSON.stringify(data));
+}
+
+function tampil() {
+    const tabel = document.getElementById("tabel");
+    tabel.innerHTML = "";
+
+    data.forEach((item, i) => {
+        tabel.innerHTML += `
+        <tr>
+            <td>${i + 1}</td>
+            <td>${item.nama}</td>
+            <td>${item.detail}</td>
+            <td>${item.jumlah}</td>
+            <td>
+                <button class="btn-update" onclick="edit(${i})">Edit</button>
+                <button class="btn-delete" onclick="hapus(${i})">Hapus</button>
+            </td>
+        </tr>`;
+    });
+}
+
+function tambah() {
+    const nama = document.getElementById("nama").value;
+    const detail = document.getElementById("detail").value;
+    const jumlah = document.getElementById("jumlah").value;
+
+    if (!nama || !detail || !jumlah) {
+        alert("Isi semua data!");
+        return;
+    }
+
+    if (editIndex === -1) {
+        data.push({ nama, detail, jumlah });
+    } else {
+        data[editIndex] = { nama, detail, jumlah };
+        editIndex = -1;
+    }
+
+    simpan();
+    tampil();
+    kosongkan();
+}
+
+function edit(i) {
+    document.getElementById("nama").value = data[i].nama;
+    document.getElementById("detail").value = data[i].detail;
+    document.getElementById("jumlah").value = data[i].jumlah;
+    editIndex = i;
+}
+
+function hapus(i) {
+    if (confirm("Hapus data ini?")) {
+        data.splice(i, 1);
+        simpan();
+        tampil();
+    }
+}
+
+function kosongkan() {
+    document.getElementById("nama").value = "";
+    document.getElementById("detail").value = "";
+    document.getElementById("jumlah").value = "";
+}
+
+tampil();
+
+</script>
+
+</body>
+</html>

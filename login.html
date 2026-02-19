@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login - Saiful Konveksi</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  height: 100vh;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card Login */
+.login-box {
+  background: #ffffff;
+  width: 340px;
+  padding: 35px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+/* Animasi muncul */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Judul */
+.login-box h2 {
+  margin: 10px 0 5px;
+  color: #2c3e50;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* Icon Jarum */
+.logo {
+  font-size: 40px;
+}
+
+/* Input */
+.input-box {
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.input-box label {
+  font-size: 13px;
+  color: #444;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: 0.2s;
+}
+
+.input-box input:focus {
+  border-color: #4ca1af;
+  outline: none;
+  box-shadow: 0 0 5px rgba(76,161,175,0.3);
+}
+
+/* Tombol */
+button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #4ca1af, #2c3e50);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* Error */
+.error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Footer kecil */
+.footer {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <div class="logo">🧵</div>
+  <h2>Saiful Konveksi</h2>
+  <div class="subtitle">Sistem Manajemen Jahit</div>
+
+  <div class="input-box">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Masukkan username">
+  </div>
+
+  <div class="input-box">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Masukkan password">
+  </div>
+
+  <button onclick="login()">Masuk</button>
+
+  <div class="error" id="error"></div>
+
+  <div class="footer">© 2026 Saiful Konveksi</div>
+
+</div>
+
+<script>
+function login() {
+  var user = document.getElementById("username").value.trim();
+  var pass = document.getElementById("password").value.trim();
+  var error = document.getElementById("error");
+
+  error.innerHTML = "";
+
+  if (user === "" || pass === "") {
+    error.innerHTML = "Username dan password wajib diisi!";
+    return;
+  }
+
+  if (user === "admin" && pass === "123") {
+    alert("Login berhasil!");
+    window.location.href = "stock-bahan.html";
+  } else {
+    error.innerHTML = "Username atau password salah!";
+  }
+}
+
+document.addEventListener("keypress", function(e) {
+  if (e.key === "Enter") login();
+});
+</script>
+
+</body>
+</html>
